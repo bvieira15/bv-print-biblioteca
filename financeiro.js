@@ -22,7 +22,7 @@
     var btn = document.createElement('button');
     btn.id = 'bv-fin-btn';
     btn.textContent = '💵 FINANCEIRO';
-    btn.style.cssText = 'position:fixed;left:auto;right:18px;width:220px;text-align:center;box-sizing:border-box;bottom:122px;z-index:99990;background:#2a2a3c;color:#e0e0e0;border:1px solid #00d4ff;border:0;border-radius:999px;padding:12px 18px;font:600 14px system-ui;box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer';
+    btn.style.cssText = 'position:fixed;left:auto;right:18px;width:248px;text-align:center;box-sizing:border-box;bottom:122px;z-index:99990;background:#2a2a3c;color:#e0e0e0;border:1px solid #00d4ff;border:0;border-radius:999px;padding:12px 18px;font:600 13px system-ui;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer';
     document.body.appendChild(btn);
 
     var hoje = new Date().toISOString().slice(0, 10);
