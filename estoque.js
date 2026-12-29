@@ -10,7 +10,7 @@
     var btn = document.createElement('button');
     btn.id = 'bv-estoque-btn';
     btn.textContent = '📦 ESTOQUE';
-    btn.style.cssText = 'position:fixed;right:18px;bottom:70px;z-index:99990;background:#2b6cb0;color:#fff;border:0;border-radius:999px;padding:12px 18px;font:600 14px system-ui;box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer';
+    btn.style.cssText = 'position:fixed;left:auto;right:18px;width:auto;bottom:70px;z-index:99990;background:#2b6cb0;color:#fff;border:0;border-radius:999px;padding:12px 18px;font:600 14px system-ui;box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer';
     document.body.appendChild(btn);
 
     var overlay = document.createElement('div');
