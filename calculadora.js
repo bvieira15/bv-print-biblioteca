@@ -90,7 +90,7 @@
     var btn = document.createElement('button');
     btn.id = 'bv-calc-btn';
     btn.textContent = '💰 CALCULADORA DE PREÇO';
-    btn.style.cssText = 'position:fixed;left:auto;right:18px;width:auto;bottom:18px;z-index:99990;background:#2a2a3c;color:#e0e0e0;border:1px solid #00d4ff;border:0;border-radius:999px;padding:12px 18px;font:600 14px system-ui;box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer';
+    btn.style.cssText = 'position:fixed;left:auto;right:18px;width:220px;text-align:center;box-sizing:border-box;bottom:18px;z-index:99990;background:#2a2a3c;color:#e0e0e0;border:1px solid #00d4ff;border:0;border-radius:999px;padding:12px 18px;font:600 14px system-ui;box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer';
     document.body.appendChild(btn);
 
     var overlay = document.createElement('div');
