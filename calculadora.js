@@ -89,7 +89,7 @@
     if (document.getElementById('bv-calc-btn')) return;
     var btn = document.createElement('button');
     btn.id = 'bv-calc-btn';
-    btn.textContent = '💰 Calculadora de preço';
+    btn.textContent = '💰 CALCULADORA DE PREÇO';
     btn.style.cssText = 'position:fixed;right:18px;bottom:18px;z-index:99990;background:#e86a17;color:#fff;border:0;border-radius:999px;padding:12px 18px;font:600 14px system-ui;box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer';
     document.body.appendChild(btn);
 
@@ -104,7 +104,7 @@
     }).join('');
     overlay.innerHTML =
       '<div style="background:#fff;color:#222;border-radius:16px;max-width:860px;width:100%;max-height:92vh;overflow:auto;padding:22px;font-family:system-ui">' +
-      '<div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0;font-size:20px">💰 Calculadora de custo e preço de venda</h2>' +
+      '<div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0;font-size:20px">💰 CALCULADORA DE CUSTO E PREÇO DE VENDA</h2>' +
       '<button id="bv-calc-close" style="border:0;background:#eee;border-radius:8px;padding:6px 12px;cursor:pointer">Fechar</button></div>' +
       '<p style="color:#666;font-size:13px">Preencha os custos e a margem que quer ganhar. O preço sugerido já considera as taxas atuais da Shopee e do TikTok Shop (pesquisadas em 12/2026) e o imposto informado.</p>' +
       '<div style="display:grid;grid-template-columns:1fr 1.2fr;gap:22px"><div>' + inputsHtml + '</div>' +

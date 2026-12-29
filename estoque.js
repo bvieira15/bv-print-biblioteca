@@ -9,7 +9,7 @@
     if (document.getElementById('bv-estoque-btn')) return;
     var btn = document.createElement('button');
     btn.id = 'bv-estoque-btn';
-    btn.textContent = '📦 Estoque';
+    btn.textContent = '📦 ESTOQUE';
     btn.style.cssText = 'position:fixed;right:18px;bottom:70px;z-index:99990;background:#2b6cb0;color:#fff;border:0;border-radius:999px;padding:12px 18px;font:600 14px system-ui;box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer';
     document.body.appendChild(btn);
 
@@ -17,7 +17,7 @@
     overlay.style.cssText = 'position:fixed;inset:0;z-index:99991;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:16px';
     overlay.innerHTML =
       '<div style="background:#fff;color:#222;border-radius:16px;max-width:760px;width:100%;max-height:92vh;overflow:auto;padding:22px;font-family:system-ui">' +
-      '<div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0;font-size:20px">📦 Estoque de peças prontas</h2>' +
+      '<div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0;font-size:20px">📦 ESTOQUE DE PEÇAS PRONTAS</h2>' +
       '<button id="bv-estoque-close" style="border:0;background:#eee;border-radius:8px;padding:6px 12px;cursor:pointer">Fechar</button></div>' +
       '<p style="color:#666;font-size:13px">Controle quantas unidades prontas você tem de cada produto. Itens no mínimo ou abaixo ficam destacados para repor.</p>' +
       '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">' +
