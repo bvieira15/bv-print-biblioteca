@@ -1,18 +1,70 @@
-# PrintSilo
+# BV Print Biblioteca
 
-<img src="logo.png" alt="PrintSilo" width="128">
+<img src="logo.png" alt="BV Print Biblioteca" width="128">
 
-PrintSilo is a desktop library for your 3D printing models: scan folders of STL and 3MF files, browse them with thumbnails, tag and filter them, find duplicates, and keep a print history.
+Biblioteca desktop em **pt-BR** para os modelos de impressão 3D da **BV Print 3D**:
+escaneie pastas de arquivos STL e 3MF, navegue pelas miniaturas, organize com tags
+e filtros, encontre duplicados, monte a fila de impressão, controle filamentos,
+custos, impressoras, manutenção e peças, e mantenha o histórico de impressão.
 
-It is a fork of [Printventory](https://github.com/TechJeeper/Printventory) by TechJeeper Designs, with a clean, professional interface for print farms: graphite surfaces, no decorative borders, a single accent for selection and active filters, a compact sidebar led by search, and a List view that reads as one table. PrintSilo tracks upstream Printventory releases, so its features (collections, print queue, filament, MCP server, Server/Docker mode and more) stay current.
+## Origem e créditos
 
-PrintSilo sends only anonymous usage counts, which you can turn off in Settings (see [Usage counts](#usage-counts-printsilo)), and does not check printventory.com for updates. On first launch it copies an existing Printventory library into its own data folder and leaves the original untouched, so both apps can be installed side by side.
+Este é um fork privado e traduzido do
+[PrintSilo](https://github.com/TargiX/PrintSilo) (de Ilya Moskovkin), que por sua
+vez é um fork do [Printventory](https://github.com/TechJeeper/Printventory), criado
+pela TechJeeper Designs e lançado sob a licença MIT. Todos os recursos e a maior
+parte da documentação abaixo vêm desses projetos. Obrigado ao PrintSilo, ao
+Printventory e às suas comunidades. A licença e os créditos originais estão
+preservados em [LICENSE.txt](LICENSE.txt). Detalhes do fork, da tradução e de como
+atualizar: [FORK-BV.md](FORK-BV.md).
 
-### Credits
+## O que mudou neste fork
 
-PrintSilo is built on Printventory, created by TechJeeper Designs and released under the MIT License. All upstream features and most of this documentation come from that project. Thank you to the Printventory project and its community.
+- Nome do programa: **BV Print Biblioteca** (app, janela, instalador/DMG e pasta de dados).
+- Interface traduzida para **pt-BR** por uma camada de tradução (`pt-BR.js`) que
+  sobrevive à atualização do código upstream, combinada com o `brand.js`.
+- **Sem telemetria**: nada é enviado ao servidor de estatísticas do PrintSilo nem
+  ao GoatCounter do Printventory.
+- **Sem checagem de atualização** no upstream, para uma release nova não
+  sobrescrever a tradução. Atualizar é manual (ver [FORK-BV.md](FORK-BV.md)).
+- Na primeira abertura, se existir uma biblioteca do PrintSilo ou do Printventory
+  na máquina, ela é **copiada** para a pasta de dados nova; a original não é tocada.
 
-The sections below are the upstream Printventory documentation. Where it says "Printventory", the same applies to PrintSilo.
+## Instalar no Mac (compilar do fonte)
+
+Pré-requisitos: Node.js LTS e as ferramentas de linha de comando do Xcode
+(`xcode-select --install`). Não use `sudo` no `npm install`.
+
+```bash
+cd bv-print-biblioteca
+npm install
+npm run build:mac
+```
+
+O DMG universal (Intel e Apple Silicon) sai em
+`dist/BV-Print-Biblioteca-<versão>-universal.dmg`. Como o build é local e sem
+assinatura da Apple, na primeira abertura clique com o botão direito no app e
+escolha **Abrir** (ou libere em Ajustes do Sistema → Privacidade e Segurança).
+
+Para rodar sem compilar, em modo de desenvolvimento: `npm start`.
+
+## Onde ficam os dados
+
+- **macOS**: `~/Library/Application Support/BV Print Biblioteca/data/printventory.db`
+  (o nome do arquivo do banco foi mantido para compatibilidade com backup/migração)
+- **Windows**: `%LOCALAPPDATA%\BV Print Biblioteca\data\printventory.db`
+
+Faça backup dessa pasta (ou use Ferramentas → Backup/Restaurar no app) antes de
+trocar de versão.
+
+---
+
+## Documentação original (upstream, em inglês)
+
+As seções abaixo são a documentação do Printventory/PrintSilo. Onde diz
+"Printventory" ou "PrintSilo", leia "BV Print Biblioteca", exceto nos créditos.
+Trechos sobre releases prontas, contagem de uso e assinatura de código valem para
+os projetos originais, não para este fork.
 
 ## Features
 

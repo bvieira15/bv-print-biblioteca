@@ -2496,10 +2496,12 @@ body.mobile-ui .sidebar > .ps-sidebar-head {
 #designer-combine-row,
 #parentModel-combine-row,
 #license-combine-row,
-.sidebar:not(:has(#current-filter.visible)) .saved-searches-under-search:has(#saved-searches-sidebar-list > .feature-muted:only-child),
-#terms-of-service-dialog {
+.sidebar:not(:has(#current-filter.visible)) .saved-searches-under-search:has(#saved-searches-sidebar-list > .feature-muted:only-child) {
   display: none !important;
 }
+/* BV Print Biblioteca: o modal de licença da primeira abertura precisa
+   ser visível se o aceite automático falhar; escondido, ele deixava a
+   tela presa no overlay de carregamento com o documento inerte. */
 
 /* "Select" (upstream Multi-Edit toggle) joins Scan folder and Show all as a third button. */
 .sidebar .sidebar-chrome > #edit-mode-toggle {

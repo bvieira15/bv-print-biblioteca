@@ -1151,8 +1151,8 @@ console.log('[Preview] preview.js script loaded');
       const note = document.getElementById('preview-simplified-note');
       if (note) {
         note.textContent =
-          `Simplified preview (${meta.keptTriangles.toLocaleString('en-US')} of ` +
-          `${meta.sourceTriangles.toLocaleString('en-US')} triangles)`;
+          `Simplified preview (${meta.keptTriangles.toLocaleString('pt-BR')} of ` +
+          `${meta.sourceTriangles.toLocaleString('pt-BR')} triangles)`;
         note.style.display = 'inline';
       }
     } else {

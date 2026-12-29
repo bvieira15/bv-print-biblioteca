@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="utf-8">
-  <title>Printventory Watcher</title>
+  <title>BV Print Biblioteca (extensão)</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -48,29 +48,29 @@
 <body>
   <div class="brand">
     <img src="icon128.png" alt="Printventory">
-    <h1>Add to Printventory</h1>
+    <h1>Adicionar à BV Print Biblioteca</h1>
   </div>
   <p class="hint" id="pageHint">
     Open a model page, check the fields, then add.
-    This writes an inbox file to <code>Downloads/PrintventoryInbox</code> — not your database.
+    Isto grava um arquivo na caixa de entrada <code>Downloads/PrintventoryInbox</code> — não no seu banco de dados.
     Printventory imports it on launch and about every minute.
   </p>
-  <label for="parentModel">Title</label>
+  <label for="parentModel">Título</label>
   <input id="parentModel" autocomplete="off">
   <label for="designer">Designer</label>
   <input id="designer" autocomplete="off">
-  <label for="license">License</label>
+  <label for="license">Licença</label>
   <input id="license" autocomplete="off">
-  <label for="source">Source URL</label>
+  <label for="source">URL de origem</label>
   <input id="source" autocomplete="off">
-  <label for="notes">Notes</label>
+  <label for="notes">Notas</label>
   <textarea id="notes"></textarea>
   <div class="row">
-    <button type="button" id="addPage">Add page</button>
-    <button type="button" id="refresh" class="secondary">Re-scan</button>
+    <button type="button" id="addPage">Adicionar página</button>
+    <button type="button" id="refresh" class="secondary">Reescanear</button>
   </div>
   <p class="status" id="status"></p>
-  <p class="hint">Downloads from this site are queued automatically. STL/OBJ/3MF from any site too. <a href="#" id="openOptions">How it works</a></p>
+  <p class="hint">Downloads deste site entram na fila automaticamente. STL/OBJ/3MF de qualquer site também. <a href="#" id="openOptions">Como funciona</a></p>
   <script src="extractors.js"></script>
   <script src="popup.js"></script>
 </body>

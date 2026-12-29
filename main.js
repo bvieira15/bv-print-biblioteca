@@ -1,7 +1,9 @@
 const { app, BrowserWindow, ipcMain, screen, dialog, Menu, shell, contextBridge } = require('electron');
 
-// PrintSilo is a fork of Printventory (MIT, TechJeeper Designs).
+// BV Print Biblioteca: fork em pt-BR do PrintSilo, que é fork do Printventory
+// (MIT, TechJeeper Designs). Créditos e licença preservados em LICENSE.txt.
 const PRINTSILO_FORK = true;
+try { app.setName('BV Print Biblioteca'); } catch (_) { /* nome vem do productName */ }
 const PRINTSILO_BRAND = require('./brand');
 PRINTSILO_BRAND.installMain(require('electron'));
 require('./ask-chatgpt').installMain(require('electron'));
@@ -9,19 +11,23 @@ require('./printsilo-bed-main').installMain(require('electron'));
 const printsiloDedupe = require('./printsilo-dedupe-core');
 require('./printsilo-analytics').installMain(require('electron'));
 
-// PrintSilo keeps its own data folder so it can run next to Printventory without
-// sharing a database. The first packaged launch copies an existing Printventory
-// library (database, caches, settings); the original folder is never modified.
+// A BV Print Biblioteca tem pasta de dados própria ("BV Print Biblioteca"), para
+// rodar ao lado do PrintSilo/Printventory sem compartilhar o banco. Na primeira
+// abertura do app empacotado, copia uma biblioteca existente do PrintSilo ou do
+// Printventory (banco, caches, configurações); a pasta original nunca é alterada.
 (function seedPrintSiloUserData() {
   try {
     if (!app.isPackaged) return;
     const fsSync = require('fs');
     const pathMod = require('path');
     const target = app.getPath('userData');
-    const legacy = pathMod.join(app.getPath('appData'), 'printventory');
-    if (pathMod.resolve(target) === pathMod.resolve(legacy)) return;
     if (fsSync.existsSync(pathMod.join(target, 'data', 'printventory.db'))) return;
-    if (!fsSync.existsSync(pathMod.join(legacy, 'data', 'printventory.db'))) return;
+    const legacyCandidates = ['PrintSilo', 'printsilo', 'Printventory', 'printventory']
+      .map((name) => pathMod.join(app.getPath('appData'), name))
+      .filter((dir) => pathMod.resolve(dir) !== pathMod.resolve(target));
+    const legacy = legacyCandidates.find((dir) =>
+      fsSync.existsSync(pathMod.join(dir, 'data', 'printventory.db')));
+    if (!legacy) return;
     fsSync.cpSync(legacy, target, {
       recursive: true,
       force: false,
@@ -29,9 +35,9 @@ require('./printsilo-analytics').installMain(require('electron'));
       // Skip lock files, backup copies and Chromium caches; they are large and rebuildable.
       filter: (src) => !/^(Singleton(Lock|Socket|Cookie)|DevToolsActivePort|backup[-_].*\.db.*|Cache|Code Cache|GPUCache|DawnGraphiteCache|DawnWebGPUCache|Crashpad|logs)$/.test(pathMod.basename(src))
     });
-    console.log('[PrintSilo] Copied Printventory library from', legacy);
+    console.log('[BV Print Biblioteca] Biblioteca copiada de', legacy);
   } catch (error) {
-    console.error('[PrintSilo] Could not copy Printventory library:', error);
+    console.error('[BV Print Biblioteca] Não foi possível copiar a biblioteca anterior:', error);
   }
 })();
 const fs = require('fs');
@@ -4546,7 +4552,10 @@ async function createWindow() {
   try {
     const uiPort = await startElectronUiServer();
     const loadUrl = `http://127.0.0.1:${uiPort}/`;
-    const LOAD_TIMEOUT_MS = 8000;
+    // BV Print Biblioteca: 8s era pouco na primeira abertura (muitos
+    // scripts + banco novo) e o fallback recarregava a página no meio
+    // da inicialização, prendendo a tela no overlay de carregamento.
+    const LOAD_TIMEOUT_MS = 30000;
     await Promise.race([
       mainWindow.loadURL(loadUrl),
       new Promise((_, reject) => {
@@ -11913,7 +11922,7 @@ function getDatabasePath() {
     if (process.platform === 'darwin') { // macOS
       userDataPath = path.join(app.getPath('userData'), 'data');
     } else if (process.platform === 'win32') { // Windows
-      userDataPath = path.join(process.env.LOCALAPPDATA, 'Printventory', 'data');
+      userDataPath = path.join(process.env.LOCALAPPDATA, 'BV Print Biblioteca', 'data');
     } else { // Linux and other Unix-like systems
       userDataPath = path.join(app.getPath('userData'), 'data');
     }
@@ -14188,6 +14197,9 @@ ipcMain.handle('delete-thumbnail', async (event, filePath, index) => {
 
 // Update the checkForUpdates function to track user's response
 async function checkForUpdates(isBeta = false) {
+  // BV Print Biblioteca: sem checagem de atualização no upstream. Atualizar é
+  // manual, gerando um novo build do fork (ver FORK-BV.md).
+  return version;
   if (PRINTSILO_FORK) {
     // PrintSilo: latest GitHub release of the fork (tag "vX.Y.Z"); falls back to the
     // running version, which shows no dialog.

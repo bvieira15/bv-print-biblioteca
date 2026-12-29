@@ -1,32 +1,21 @@
 {
-  "name": "printsilo",
-  "productName": "PrintSilo",
+  "name": "bv-print-biblioteca",
+  "productName": "BV Print Biblioteca",
   "version": "3.0.17",
-  "description": "PrintSilo: a 3D print model library (fork of Printventory)",
+  "description": "BV Print Biblioteca: biblioteca de modelos de impressão 3D em pt-BR (fork do PrintSilo, baseado no Printventory)",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
     "start:server": "electron . --server",
     "build": "electron-builder -mw",
-    "prebuild:mac": "node scripts/check-mac-dependencies.js",
+    "check:mac-dmg": "node scripts/check-mac-dependencies.js",
     "build:mac": "node scripts/build-mac.js",
     "build:win": "node scripts/build-win.js",
-    "build:store": "node scripts/build-store.js",
     "build:linux": "node scripts/build-linux-appimage.js",
     "build:linux:internal": "electron-builder --linux --x64",
     "build:docker": "node scripts/create-docker-distribution.js",
-    "docker:build": "node scripts/docker-hub-push.js build",
-    "docker:tag": "node scripts/docker-hub-push.js tag",
-    "docker:push": "node scripts/docker-hub-push.js push",
-    "docker:push:version": "node scripts/docker-hub-push.js push-version",
-    "docker:push:latest": "node scripts/docker-hub-push.js push-latest",
-    "docker:hub:all": "node scripts/docker-hub-push.js all",
+    "docker:build": "docker build -t bv-print-biblioteca:latest .",
     "zip:macos": "powershell -ExecutionPolicy Bypass -File scripts/zip-macos-build.ps1",
-    "build:mac:remote": "powershell -ExecutionPolicy Bypass -File scripts/build-mac-remote.ps1",
-    "zip:github-source": "node scripts/create-github-source-zip.js",
-    "publish:beta": "node scripts/publish-beta-release.js",
-    "discord:latest-builds": "node scripts/publish-beta-release.js --discord-only",
-    "discord:announce": "node scripts/discord-announce-beta.js",
     "postinstall": "electron-builder install-app-deps",
     "test": "playwright test",
     "test:bundle": "node bundle-keys.test.js",
@@ -67,21 +56,21 @@
     "test:print-queue": "node print-queue.test.js",
     "test:undo-stack": "node undo-stack.test.js",
     "test:maintenance-notify": "node maintenance-notify.test.js",
-    "test:inbox-upload": "node inbox-upload-lib.test.js",
     "test:toast-lib": "node toast-lib.test.js",
     "test:brainstorm": "node path-display.test.js && node parent-safety.test.js && node dedup-ignores.test.js && node move-detect.test.js && node gcode-index.test.js && node filament-cost.test.js && node maintenance-notify.test.js && node inbox-upload-lib.test.js && node soft-delete.test.js && node print-stats.test.js && node print-queue.test.js && node undo-stack.test.js && node delete-model-file.test.js",
     "test:scheduled-backup": "node scheduled-backup.test.js",
     "test:support-logs": "node support-logs.test.js",
     "test:full": "playwright test full-app-e2e.spec.js",
     "test:dedup-stress": "node tests/dedup-stress-test.js",
-    "test:dedup-delete-load": "node tests/dedup-delete-load-test.js"
+    "test:dedup-delete-load": "node tests/dedup-delete-load-test.js",
+    "test:pt-br": "node pt-BR.test.js"
   },
-  "author": "Ilya Moskovkin (based on Printventory by TechJeeper Designs)",
+  "author": "BV Print 3D (fork do PrintSilo, de Ilya Moskovkin; baseado no Printventory, de TechJeeper Designs)",
   "license": "MIT",
   "build": {
     "nativeRebuilder": "legacy",
-    "appId": "app.printsilo.desktop",
-    "copyright": "Copyright © 2026 Ilya Moskovkin. Based on Printventory © 2026 TechJeeper Designs (MIT).",
+    "appId": "app.bvprint.biblioteca",
+    "copyright": "Copyright © 2026 BV Print 3D (fork e tradução pt-BR). PrintSilo © 2026 Ilya Moskovkin. Baseado no Printventory © 2026 TechJeeper Designs (MIT).",
     "afterPack": "scripts/after-pack-linux-sandbox.js",
     "mac": {
       "category": "public.app-category.utilities",
@@ -104,7 +93,8 @@
         "**/node_modules/node-stream-zip/**/*",
         "scan-worker.js",
         "scan-skip.js"
-      ]
+      ],
+      "artifactName": "BV-Print-Biblioteca-${version}-${arch}.${ext}"
     },
     "win": {
       "target": "nsis",
@@ -115,7 +105,8 @@
         "**/node_modules/node-stream-zip/**/*",
         "scan-worker.js",
         "scan-skip.js"
-      ]
+      ],
+      "artifactName": "BV-Print-Biblioteca-Setup-${version}.${ext}"
     },
     "linux": {
       "target": [
@@ -137,15 +128,17 @@
         "**/node_modules/node-stream-zip/**/*",
         "scan-worker.js",
         "scan-skip.js"
-      ]
+      ],
+      "executableName": "bv-print-biblioteca",
+      "artifactName": "BV-Print-Biblioteca-${version}-${arch}.${ext}"
     },
     "nsis": {
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "Printventory",
-      "uninstallDisplayName": "Printventory",
+      "shortcutName": "BV Print Biblioteca",
+      "uninstallDisplayName": "BV Print Biblioteca",
       "installerIcon": "logo.ico",
       "uninstallerIcon": "logo.ico",
       "installerHeaderIcon": "logo.ico",
@@ -157,23 +150,8 @@
       "include": "installer.nsh",
       "differentialPackage": true,
       "displayLanguageSelector": true,
-      "artifactName": "PrintSilo-Setup-${version}.${ext}",
+      "artifactName": "BV-Print-Biblioteca-Setup-${version}.${ext}",
       "deleteAppDataOnUninstall": false
-    },
-    "appx": {
-      "applicationId": "Printventory",
-      "identityName": "TechJeeperDesign.PrintventoryBeta",
-      "publisher": "CN=D53EB836-A86E-487A-9EEE-DF4BFE2D1A00",
-      "publisherDisplayName": "TechJeeper Design",
-      "displayName": "Printventory Beta",
-      "backgroundColor": "#16161e",
-      "minVersion": "10.0.17763.0",
-      "maxVersionTested": "10.0.26100.0",
-      "languages": [
-        "en-US"
-      ],
-      "showNameOnTiles": true,
-      "artifactName": "PrintSilo-${version}.${ext}"
     },
     "files": [
       "main.js",
@@ -215,6 +193,7 @@
       "printsilo-welcome.js",
       "printsilo-dedupe-core.js",
       "brand.js",
+      "pt-BR.js",
       "ask-chatgpt.js",
       "printsilo-bed.js",
       "printsilo-bed-main.js",
@@ -327,7 +306,12 @@
       "buildResources": ".",
       "output": "dist"
     },
-    "asar": true
+    "asar": true,
+    "artifactName": "BV-Print-Biblioteca-${version}-${arch}.${ext}",
+    "dmg": {
+      "title": "BV Print Biblioteca ${version}",
+      "artifactName": "BV-Print-Biblioteca-${version}-${arch}.${ext}"
+    }
   },
   "devDependencies": {
     "@playwright/test": "^1.57.0",

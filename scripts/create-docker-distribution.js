@@ -64,6 +64,7 @@ const filesToCopy = [
   'refined.css',
   'printsilo-ui.js',
   'brand.js',
+  'pt-BR.js',
   'preview-wall.css',
   'thumbnail-progress.css',
   'thumbnail-progress.js',

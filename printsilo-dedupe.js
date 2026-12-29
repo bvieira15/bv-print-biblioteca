@@ -14,7 +14,7 @@
   let samples = [];      // [time, work], for the time estimate
   let hidden = null;     // the dialog while the search runs in the background
 
-  const number = (n) => Number(n || 0).toLocaleString('en-US');
+  const number = (n) => Number(n || 0).toLocaleString('pt-BR');
   const bytes = (n) => (n >= 1e9 ? `${(n / 1e9).toFixed(1)} GB` : `${Math.max(1, Math.round((n || 0) / 1e6))} MB`);
   const plural = (n, word) => `${number(n)} ${word}${n === 1 ? '' : 's'}`;
   const share = (p) => (p.workTotal ? p.work / p.workTotal : p.total ? p.processed / p.total : 0);

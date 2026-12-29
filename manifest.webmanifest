@@ -1,18 +1,25 @@
 {
   "id": "/",
-  "name": "PrintSilo",
-  "short_name": "PrintSilo",
-  "description": "3D model library manager for Bambu Lab, Snapmaker, and Panda Verse workflows.",
+  "name": "BV Print Biblioteca",
+  "short_name": "BV Biblioteca",
+  "description": "Biblioteca de modelos de impressão 3D (STL e 3MF) da BV Print 3D.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "display_override": ["standalone", "minimal-ui", "browser"],
+  "display_override": [
+    "standalone",
+    "minimal-ui",
+    "browser"
+  ],
   "orientation": "any",
   "background_color": "#25242c",
   "theme_color": "#25242c",
-  "lang": "en",
+  "lang": "pt-BR",
   "dir": "ltr",
-  "categories": ["utilities", "productivity"],
+  "categories": [
+    "utilities",
+    "productivity"
+  ],
   "icons": [
     {
       "src": "/pwa-icon-192.png",

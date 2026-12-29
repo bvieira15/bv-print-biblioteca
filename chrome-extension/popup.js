@@ -54,14 +54,14 @@ async function enrichInPopup(data, tabUrl) {
 }
 
 function loadActive() {
-  setStatus('', 'Reading page…');
+  setStatus('', 'Lendo a página…');
   chrome.runtime.sendMessage({ action: 'extractActiveTab' }, async (response) => {
     if (chrome.runtime.lastError) {
       setStatus('err', chrome.runtime.lastError.message);
       return;
     }
     if (!response || !response.ok) {
-      setStatus('err', (response && response.error) || 'Could not read this tab');
+      setStatus('err', (response && response.error) || 'Não foi possível ler esta aba');
       return;
     }
     let data = response.data;
@@ -78,12 +78,12 @@ function loadActive() {
     }
     fillForm(data);
     if (!data.designer || !data.notes || !data.license || data.license === 'Unknown') {
-      setStatus('', 'Fetching model details…');
+      setStatus('', 'Buscando detalhes do modelo…');
       data = await enrichInPopup(data, response.tab && response.tab.url);
       fillForm(data);
     }
     $('addPage').disabled = false;
-    setStatus('ok', 'Check the fields, then Add page — or download the file.');
+    setStatus('ok', 'Confira os campos e clique em Adicionar página — ou baixe o arquivo.');
   });
 }
 
@@ -92,7 +92,7 @@ $('refresh').addEventListener('click', loadActive);
 $('addPage').addEventListener('click', () => {
   const data = readForm();
   if (!data.source && !data.parentModel) {
-    setStatus('err', 'Need a title or source URL');
+    setStatus('err', 'Informe um título ou a URL de origem');
     return;
   }
   $('addPage').disabled = true;
@@ -103,9 +103,9 @@ $('addPage').addEventListener('click', () => {
       return;
     }
     if (response && response.ok) {
-      setStatus('ok', 'Queued to Downloads/PrintventoryInbox. Printventory imports within a minute.');
+      setStatus('ok', 'Na fila em Downloads/PrintventoryInbox. A BV Print Biblioteca importa em até um minuto.');
     } else {
-      setStatus('err', (response && response.error) || 'Failed to write inbox file');
+      setStatus('err', (response && response.error) || 'Falha ao gravar o arquivo da caixa de entrada');
     }
   });
 });

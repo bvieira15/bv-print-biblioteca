@@ -61,13 +61,16 @@
     const paint = () => {
       const step = Number((document.getElementById('guide-progress-text').textContent.match(/\d+/) || [1])[0]) - 1;
       [...dots.children].forEach((dot, i) => dot.classList.toggle('is-on', i === step));
-      const label = step === pages.length - 1 ? (empty() ? 'Scan a folder' : 'Done') : 'Next';
+      // BV Print Biblioteca: rótulos já em pt-BR. Em inglês, a camada de
+      // tradução traduzia o botão, o observer abaixo restaurava o inglês
+      // e os dois entravam em loop infinito, travando a janela.
+      const label = step === pages.length - 1 ? (empty() ? 'Escanear uma pasta' : 'Concluir') : 'Próximo';
       if (next.textContent !== label) next.textContent = label;
       document.getElementById('guide-back-button').hidden = step === 0;
     };
     new MutationObserver(paint).observe(document.getElementById('guide-progress-text'), { childList: true });
     new MutationObserver(paint).observe(next, { childList: true });
-    document.getElementById('guide-back-button').textContent = 'Back';
+    document.getElementById('guide-back-button').textContent = 'Voltar';
     paint();
   }
 

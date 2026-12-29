@@ -1,249 +1,271 @@
-# Printventory - 3D Model Manager
+# BV Print Biblioteca — Gerenciador de modelos 3D
 
-Printventory is a desktop application for managing your 3D printing model collection.
+A BV Print Biblioteca é um aplicativo desktop para gerenciar sua coleção de
+modelos de impressão 3D. É um fork em pt-BR do PrintSilo, baseado no
+Printventory (TechJeeper Designs, licença MIT). Veja os créditos no
+[README.md](README.md) e as notas do fork em [FORK-BV.md](FORK-BV.md).
 
-## Features
+## Recursos
 
-### File Management
-- Scan directories for STL and 3MF files (configurable size limit, default: 50MB)
-- Scan ZIP archives for models (when enabled in settings)
-- View thumbnails of your 3D models
-- Sort models by name, size, or date
-- Quick access to file location
-- Delete files with database cleanup
-- Backup and restore database
+### Arquivos
 
-### Model Organization
-- Tag models for easy categorization
-- Assign designers to models
-- Track print status (Want, Queued, Printing, Printed, Failed)
-- Assign filaments (manual catalog or Spoolman sync)
-- Add source URLs and notes
-- Link related models (parent/child relationships)
-- **Folder and ZIP bundles**: Models in the same subfolder or ZIP archive (2+ files) appear as one grouped row; click to expand, right-click **Preview** for all parts in 3D, double-click for bundle details
-- Assign licenses to models
+- Escaneia pastas em busca de arquivos STL e 3MF (limite de tamanho configurável, padrão: 50 MB)
+- Escaneia arquivos ZIP em busca de modelos (quando ativado nas configurações)
+- Mostra miniaturas dos modelos 3D
+- Ordena por nome, tamanho ou data
+- Acesso rápido à localização do arquivo
+- Exclui arquivos limpando também o banco de dados
+- Backup e restauração do banco de dados
 
-### Multi-Edit Features
-- Select multiple models for batch editing
-- Bulk update designer, source, print status, and parent model
-- Select all visible models with one click
-- Filter models by various attributes
+### Organização dos modelos
 
-### Duplicate Management
-- Find duplicate files based on content hash
-- Compare duplicates with thumbnails
-- Easily remove duplicate files
+- Tags para categorizar
+- Designer de cada modelo
+- Status de impressão (Quero imprimir, Na fila, Imprimindo, Impresso, Falhou)
+- Filamentos (catálogo manual ou sincronização com o Spoolman)
+- Links de origem e notas
+- Relações entre modelos (pai/filho)
+- **Grupos de pasta e ZIP**: modelos na mesma subpasta ou no mesmo ZIP aparecem
+  como uma linha só; clique para expandir, botão direito → **Prévia** para ver
+  todas as peças em 3D, clique duplo para os detalhes do grupo
+- Licença de cada modelo
 
-### Interface Features
-- Multiple view modes: List, Preview, and Detailed views
-- Customizable model background color
-- UI theme selection (modern themes available)
-- Context menu for quick actions
-- Responsive grid layout
-- Real-time search and filtering
-- Tag management system
-- Auto-save changes
+### Edição em lote
 
-### Data Management
-- Database backup and restore
-- Purge all model data option
-- Automatic thumbnail generation
-- Generate missing thumbnails (separate from full regenerate)
-- Regenerate all thumbnails
-- Preserve metadata during rescans
+- Selecione vários modelos e edite de uma vez
+- Atualize designer, origem, status e modelo pai em lote
+- Selecione todos os visíveis com um clique
+- Filtre por vários atributos
 
-### File Support
-- STL files
-- 3MF files (including embedded image support)
-- ZIP archives (when enabled in File Type settings)
-- Configurable file size limit (default: 50MB, adjustable in File Type settings)
+### Duplicados
 
-### Search & Filter
-- Search by filename
-- Filter by:
-  - Designer
-  - Folders (directory tree of scanned libraries; drag the panel edge to resize)
-  - Print status
-  - Tags
-  - Filament
-  - Parent model
-  - License
+- Encontra arquivos duplicados pelo conteúdo (hash)
+- Compara duplicados pelas miniaturas
+- Remove duplicados com facilidade
 
-### Metadata Features
-- Track file size
-- Track modification dates
-- Store model thumbnails
-- Track print status (Want, Queued, Printing, Printed, Failed)
-- Log each print attempt with date, quantity, filaments, and notes
-- Add custom notes
-- Link to source URLs
+### Interface
 
-### AI Features
-- AI-powered tag suggestions using OpenAI or compatible APIs
-- Configurable AI model selection
-- Batch tagging with customizable options
-- Tag merging strategies (replace, merge, append)
-- Category-based tagging support
-- Configurable tag limits and detail levels
+- Modos de exibição: Lista, Prévia e Detalhado
+- Cor de fundo dos modelos personalizável
+- Temas de interface
+- Menu de contexto com o botão direito
+- Grade responsiva
+- Busca e filtros em tempo real
+- Gerenciador de tags
+- Salvamento automático
 
-### Advanced Tools
-- **Print Roulette**: Randomly select models from your collection
-- **Tag Manager**: Comprehensive interface for managing all tags across your collection
-- **Metadata Editor**: Bulk edit metadata for multiple models at once
-- **De-Dup Tool**: Find and manage duplicate files with visual comparison. Scope the scan to the current library filters (designer, tags, search, and other query-builder filters) so large collections do not have to be processed all at once.
-- **MCP Server**: Experimental Streamable HTTP endpoint at `/mcp` so a local AI agent can search the library, update metadata, and write thumbnails (Tools → MCP Server)
+### Dados
 
-## Data Persistence
-- User data is stored in `%LOCALAPPDATA%\Printventory` on Windows
-- Database and thumbnails are preserved during updates
-- Backups are automatically created before updates
-- Manual backups can be created through the Backup/Restore menu
-- **Important**: Create a manual backup before uninstalling the application
+- Backup e restauração do banco
+- Opção de apagar todos os dados dos modelos
+- Miniaturas geradas automaticamente
+- Gerar só as miniaturas que faltam (separado de regenerar todas)
+- Regenerar todas as miniaturas
+- Os metadados são preservados ao reescanear
 
-## Getting Started
+### Formatos aceitos
 
-1. Launch Printventory
-2. Click "Select Directory" to choose your models folder
-3. Wait for the initial scan to complete
-4. (Optional) Configure settings:
-   - **File Type**: Adjust max file size or enable ZIP archive support if needed
-   - **Theme**: Choose your preferred UI theme and model background color
-   - **Performance**: Adjust thumbnail settings for your system
-   - **AI Config**: Set up AI tagging if you want automated tag suggestions
-   - **MCP Server**: Let a local AI agent search the library and write thumbnails (Tools → MCP Server)
-5. Start organizing your models!
+- Arquivos STL
+- Arquivos 3MF (incluindo imagem embutida)
+- Arquivos ZIP (quando ativado em Configurações → Tipo de arquivo)
+- Limite de tamanho configurável (padrão: 50 MB, ajustável em Tipo de arquivo)
 
-## View Modes
+### Busca e filtros
 
-Printventory offers three different view modes to suit your workflow:
+- Busca pelo nome do arquivo
+- Filtros por: designer, pastas (árvore das bibliotecas escaneadas; arraste a
+  borda do painel para redimensionar), status de impressão, tags, filamento,
+  modelo pai e licença
 
-- **List View**: Compact list showing essential information, ideal for quick browsing
-- **Preview View**: Medium-sized thumbnails with basic metadata
-- **Detailed View**: Large thumbnails with full metadata display, perfect for detailed review
+### Metadados
 
-Switch between view modes using the view controls in the interface.
+- Tamanho e data de modificação do arquivo
+- Miniaturas guardadas no banco
+- Status de impressão (Não impresso, Quero imprimir, Na fila, Imprimindo, Impresso, Falhou)
+- Registro de cada impressão com data, quantidade, filamentos e notas
+- Notas personalizadas, links de origem e relações entre modelos
 
-## Print status and history
+### IA
 
-Each model has a **status** (Unprinted, Want, Queued, Printing, Printed, Failed) and an optional **print log**.
+- Sugestões de tags com IA (OpenAI ou APIs compatíveis)
+- Escolha do modelo de IA, tags em lote, mesclagem de tags, categorias,
+  nível de detalhe e controle de concorrência
 
-- Click the card badge to **log a print** (date, outcome, quantity, filaments, notes). Logging a successful print sets status to Printed and shows a reprint count.
-- Shift-click the badge to change status without creating a history row.
-- The details panel has a status dropdown, a **Log a print** button, and a history list you can delete from.
-- Filters include each status plus **Ever printed** / **Never printed** (based on successful log entries, not the sticky status).
-- Existing models that were only checked as Printed keep that status with “No logged prints yet” until you backfill.
+### Ferramentas avançadas
 
-## AI Tagging
+- **Roleta de impressão**: sorteia um modelo da coleção
+- **Gerenciador de tags** e **editor de metadados** em lote
+- **Duplicados (De-Dup)**: compara a biblioteca inteira ou só a visão atual
+  (filtros de designer, tags, busca etc.), para coleções grandes não precisarem
+  ser processadas de uma vez
+- **Servidor MCP**: endpoint experimental em `/mcp` para um agente de IA local
+  buscar na biblioteca, atualizar metadados e gravar miniaturas
+  (Ferramentas → Servidor MCP)
 
-AI Tagging uses artificial intelligence to automatically suggest tags for your 3D models based on their appearance and characteristics.
+## Onde ficam os dados
 
-### Setting Up AI Tagging
+- **macOS**: `~/Library/Application Support/BV Print Biblioteca`
+- **Windows**: `%LOCALAPPDATA%\BV Print Biblioteca`
+- O banco e as miniaturas são preservados nas atualizações, e backups são
+  criados automaticamente antes de atualizar
+- Backups manuais pelo menu Backup/Restaurar
+- **Importante**: faça um backup manual antes de desinstalar o aplicativo
 
-1. Go to **Settings > AI Config**
-2. Enter your API key if the provider requires one (OpenAI, Claude, Gemini). Local OpenAI-compatible servers such as Ollama or LM Studio can leave this blank.
-3. Select your preferred AI model
-4. Configure tagging options:
-   - Maximum number of tags
-   - Tag merging strategy (replace, merge, or append)
-   - Category-based tagging
-   - Detail level
-   - Concurrency settings
+## Primeiros passos
 
-### Using AI Tagging
+1. Abra a BV Print Biblioteca
+2. Clique em **Escanear pasta** e escolha a pasta dos seus modelos
+3. Aguarde o escaneamento inicial terminar
+4. (Opcional) Ajuste as configurações:
+   - **Tipo de arquivo**: limite de tamanho e suporte a ZIP
+   - **Tema**: tema da interface e cor de fundo dos modelos
+   - **Desempenho**: miniaturas
+   - **IA**: chave e modelo para sugestões de tags
+   - **Servidor MCP**: deixar um agente de IA local buscar na biblioteca
+5. Comece a organizar seus modelos
 
-- Select one or more models
-- Use the AI tagging feature from the context menu or tools
-- Review and accept suggested tags
-- Tags are automatically applied based on your merge strategy settings
+## Modos de exibição
 
-## Settings Overview
+- **Lista**: tabela compacta, ideal para navegar rápido
+- **Prévia**: miniaturas médias, com metadados básicos
+- **Detalhado**: miniaturas grandes, com todas as informações
 
-Printventory offers comprehensive settings to customize your experience:
+Troque pelos controles de exibição na interface.
 
-### AI Config
-- API key (optional for local OpenAI-compatible servers) and endpoint configuration
-- AI model selection (GPT-4o-mini, GPT-4, etc.)
-- Tag generation options (max tags, categories, detail level)
-- Tag merging strategies
-- Concurrency controls
+## Status e histórico de impressão
 
-### File Type
-- Maximum file size limit (default: 50MB)
-- Enable/disable ZIP archive scanning
-- File type preferences
+Cada modelo tem um **status** (Não impresso, Quero imprimir, Na fila,
+Imprimindo, Impresso, Falhou) e um **registro de impressões** opcional.
 
-### Performance
-- Thumbnail size settings
-- Maximum concurrent renders
-- Batch size for operations
-- Rendering performance optimization
+- Clique no selo do cartão para **registrar uma impressão** (data, resultado,
+  quantidade, filamentos e notas). Registrar uma impressão com sucesso marca o
+  modelo como Impresso e mostra a contagem de reimpressões.
+- Shift + clique no selo troca o status sem criar registro.
+- O painel de detalhes tem o seletor de status, o botão **Registrar impressão**
+  e o histórico (que dá para excluir).
+- Os filtros incluem cada status, além de **Já impresso** / **Nunca impresso**
+  (baseados nos registros com sucesso, não só no status).
+- Modelos antigos marcados apenas como Impresso mantêm o status com
+  "Nenhuma impressão registrada ainda" até você preencher o histórico.
 
-### Slicer Path
-- Configure one or more slicer applications (name + path)
-- **Open in Slicer** from the right-click context menu
-- **Send to Slicer** from the 3D preview dialog (single model or full bundle)
-- On macOS, each send opens a **new slicer instance** so models load even when the slicer is already open
+## Tags com IA
 
-### Bundle groups (folders and ZIP archives)
+A IA sugere tags a partir da aparência e das características do modelo.
 
-When a scan finds **two or more** STL/3MF files in the same folder or inside the same ZIP file, Printventory shows them as one **bundle** row instead of many separate entries.
+### Configurar
 
-| Action | Result |
-|--------|--------|
-| Click bundle row | Expand or collapse the files in the grid |
-| Right-click → **Preview** | Opens **3D preview** with every part laid out on a grid |
-| Double-click bundle row | Opens **Bundle details** (path, sizes, print status, file list) |
-| Chevron (▸ / ▾) | Expand or collapse individual files in the grid |
-| **Send to Slicer** (in preview) | Sends all bundle STL/3MF files to your chosen slicer |
+1. Vá em **Configurações → IA**
+2. Informe a chave de API, se o provedor pedir (OpenAI, Claude, Gemini).
+   Servidores locais compatíveis com OpenAI, como Ollama ou LM Studio, podem
+   ficar sem chave.
+3. Escolha o modelo de IA
+4. Ajuste as opções: máximo de tags, estratégia de mesclagem, categorias,
+   nível de detalhe e concorrência
 
-**Notes:**
-- Single-file folders are not grouped (they stay normal model rows).
-- Bundle preview supports up to 32 STL/3MF parts per open; larger bundles show the first 32 with a notice.
-- ZIP entries are extracted to a temp file before sending to the slicer, same as the context menu.
+### Usar
 
-### STL Home
-- Set default directory for file operations
-- Quick access to frequently used folders
+- Selecione um ou mais modelos
+- Use o recurso de tags com IA no menu de contexto ou nas ferramentas
+- Revise e aceite as tags sugeridas; elas são aplicadas conforme a estratégia
+  de mesclagem escolhida
 
-### Theme
-- UI theme selection (multiple modern themes available)
-- Model background color customization
-- Visual appearance preferences
+## Configurações
 
-### MCP Server
-- Experimental: by using MCP Server you assume the risk; it may change, break, or expose library data to clients that can reach the endpoint
-- Desktop: enable a localhost MCP listener while Printventory is running (Tools → MCP Server, under Browser Extension)
-- Docker/Server: MCP is always available at `http://<host>:5000/mcp` — the same settings dialog shows the URL and client config
-- Agents can search the library, read model details (including on-disk `filePath`), update metadata, and set thumbnails with a PNG or JPEG
+### IA
 
-## Tips
+Chave de API (opcional para servidores locais), endpoint, modelo
+(GPT-4o-mini, GPT-4 etc.), opções de geração de tags, mesclagem e concorrência.
 
-### Organization
-- Use tags for easy categorization
-- Enable multi-edit mode for batch operations
-- Use the Tag Manager to organize and clean up tags across your collection
-- Link related models using parent/child relationships
-- Look for **folder** and **ZIP** bundle rows when a multi-part project was scanned together; right-click **Preview** to view all parts at once
+### Tipo de arquivo
 
-### AI Tagging
-- Start with a small batch to test your AI configuration
-- Use "merge" strategy to combine AI tags with existing tags
-- Adjust detail level based on your needs (higher detail = more specific tags)
-- Review AI-suggested tags before accepting to ensure accuracy
+Limite de tamanho (padrão: 50 MB), ativar/desativar ZIP e preferências de tipo.
 
-### View Modes
-- Use List view for quick scanning of large collections; bundle groups appear as one row with a part count
-- Use Detailed view when reviewing models for printing
-- Preview view offers a good balance between information and space
+### Desempenho
 
-### Performance
-- Adjust thumbnail size in Performance settings if rendering is slow
-- Reduce concurrent renders if experiencing performance issues
-- Use "Generate Missing Thumbnails" instead of full regenerate when possible
+Tamanho das miniaturas, renders simultâneos, tamanho do lote e otimizações.
 
-### Maintenance
-- Regular backups recommended
-- Use the context menu for quick actions
-- Check for duplicates periodically using the De-Dup tool (optionally limited to the models currently in view)
-- Use Print Roulette to discover forgotten models in your collection
-- Purge models that no longer exist to keep your database clean 
+### Fatiador
+
+Cadastre um ou mais fatiadores (nome + caminho).
+
+- **Abrir no fatiador** pelo menu de contexto (botão direito)
+- **Enviar para o fatiador** na prévia 3D (modelo único ou grupo inteiro)
+- No macOS, cada envio abre uma **nova instância** do fatiador, para os modelos
+  carregarem mesmo com ele já aberto
+
+### Grupos (pastas e ZIP)
+
+Quando um escaneamento encontra **dois ou mais** STL/3MF na mesma pasta ou no
+mesmo ZIP, eles aparecem como uma linha de **grupo** em vez de vários itens.
+
+| Ação | Resultado |
+| --- | --- |
+| Clicar na linha do grupo | Expande ou recolhe os arquivos na grade |
+| Botão direito → **Prévia** | Abre a **prévia 3D** com todas as peças lado a lado |
+| Clique duplo na linha do grupo | Abre os **detalhes do grupo** (caminho, tamanhos, status, arquivos) |
+| Chevron (▸ / ▾) | Expande ou recolhe os modelos individuais na grade |
+| **Enviar para o fatiador** (na prévia) | Envia todos os STL/3MF do grupo para o fatiador escolhido |
+
+**Observações:**
+
+- Pastas com um arquivo só não viram grupo (continuam como modelo normal).
+- A prévia do grupo mostra até 32 peças STL/3MF por abertura; grupos maiores
+  mostram as 32 primeiras, com um aviso.
+- Arquivos dentro de ZIP são extraídos para um temporário antes de ir ao
+  fatiador, igual ao menu de contexto.
+
+### Pasta principal (STL Home)
+
+Defina as pastas padrão de escaneamento e de operações de arquivo, com acesso
+rápido às pastas mais usadas.
+
+### Tema
+
+Tema da interface e cor de fundo dos modelos.
+
+### Servidor MCP
+
+- Experimental: ao usar, você assume o risco; pode mudar, quebrar ou expor os
+  dados da biblioteca para quem alcançar o endpoint
+- Desktop: ative um listener MCP local enquanto o app estiver aberto
+  (Ferramentas → Servidor MCP)
+- Docker/Servidor: o MCP fica sempre disponível em `http://<host>:5000/mcp`
+- Agentes podem buscar na biblioteca, ler detalhes (incluindo o caminho no
+  disco), atualizar metadados e definir miniaturas com PNG ou JPEG
+
+## Dicas
+
+### Organização
+
+- Use tags para categorizar, o modo de edição em lote para operações em massa
+  e o gerenciador de tags para manter tudo limpo
+- Ligue modelos relacionados como pai/filho
+- Fique de olho nas linhas de grupo de pasta/ZIP quando um projeto de várias
+  peças for escaneado junto; botão direito → **Prévia** mostra todas as peças
+
+### Tags com IA
+
+- Comece com um lote pequeno para testar a configuração
+- Use a estratégia de mesclagem para combinar com as tags existentes
+- Ajuste o nível de detalhe conforme a necessidade e revise as sugestões antes
+  de aceitar
+
+### Exibição
+
+- Lista para navegar rápido em coleções grandes (grupos aparecem como uma linha
+  com a contagem de peças); Detalhado para revisar antes de imprimir; Prévia
+  como meio-termo
+
+### Desempenho
+
+- Ajuste o tamanho das miniaturas se a renderização estiver lenta, reduza os
+  renders simultâneos se houver problema de desempenho e use **Gerar miniaturas
+  que faltam** em vez de regenerar tudo
+
+### Manutenção
+
+- Backups regulares, pelo menu Backup/Restaurar
+- Verifique duplicados de tempos em tempos com a ferramenta de duplicados
+  (dá para limitar à visão atual)
+- Use a Roleta de impressão para redescobrir modelos esquecidos
+- Apague modelos que não existem mais para manter o banco limpo

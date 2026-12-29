@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="utf-8">
-  <title>Printventory Watcher Options</title>
+  <title>Opções da extensão BV Print Biblioteca</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -50,42 +50,42 @@
 <body>
   <div class="brand">
     <img src="icon128.png" alt="Printventory">
-    <h1>Printventory Watcher</h1>
+    <h1>BV Print Biblioteca (extensão)</h1>
   </div>
 
-  <h2>How it works</h2>
+  <h2>Como funciona</h2>
   <div class="how hint">
     <ol>
-      <li>This extension does <strong>not</strong> open or edit <code>printventory.db</code>. Chrome blocks that folder (“system files”).</li>
-      <li>When you add a page or download a model, the extension writes a small inbox file to <code>Downloads/PrintventoryInbox</code>.</li>
-      <li>The Printventory app watches that folder, imports the file into your library, and updates the database itself.</li>
+      <li>Esta extensão <strong>não</strong> abre nem edita o <code>printventory.db</code>. O Chrome bloqueia essa pasta (“arquivos do sistema”).</li>
+      <li>Ao adicionar uma página ou baixar um modelo, a extensão grava um arquivinho na caixa de entrada <code>Downloads/PrintventoryInbox</code>.</li>
+      <li>O app BV Print Biblioteca observa essa pasta, importa o arquivo para a sua biblioteca e atualiza o banco por conta própria.</li>
     </ol>
   </div>
 
   <div class="path-box">
-    <div>Inbox folder: <code id="downloadsInbox">…</code></div>
-    <div style="margin-top:6px">Database (app only — not used by the extension): <code id="dataDir">…</code></div>
+    <div>Pasta da caixa de entrada: <code id="downloadsInbox">…</code></div>
+    <div style="margin-top:6px">Banco de dados (só o app — a extensão não usa): <code id="dataDir">…</code></div>
   </div>
 
-  <p class="hint">No setup required. Keep Printventory installed; it imports on launch and about every minute while open.</p>
+  <p class="hint">Nenhuma configuração necessária. Mantenha a BV Print Biblioteca instalada; ela importa ao abrir e a cada minuto enquanto estiver aberta.</p>
 
-  <h2>Optional silent folder</h2>
-  <p class="hint">To avoid inbox files showing in the browser Downloads list, you can grant access to <code>Downloads/Printventory</code> once. Click Choose, then select the <strong>Printventory</strong> folder (created automatically under Downloads).</p>
+  <h2>Pasta silenciosa (opcional)</h2>
+  <p class="hint">Para os arquivos da caixa de entrada não aparecerem na lista de downloads do navegador, você pode liberar o acesso a <code>Downloads/Printventory</code> uma vez. Clique em Escolher e selecione a pasta <strong>Printventory</strong> (criada automaticamente em Downloads).</p>
   <div class="field">
     <div class="row">
-      <button type="button" id="chooseFolder">Choose Downloads/Printventory</button>
-      <button type="button" id="clearFolder" class="secondary">Clear</button>
+      <button type="button" id="chooseFolder">Escolher Downloads/Printventory</button>
+      <button type="button" id="clearFolder" class="secondary">Limpar</button>
     </div>
-    <p class="folder-status" id="folderStatus">Loading…</p>
+    <p class="folder-status" id="folderStatus">Carregando…</p>
   </div>
 
-  <h2>Usage</h2>
-  <p class="hint">Use the toolbar popup on a model page to confirm title/designer. Downloads from supported sites are queued automatically. STL, OBJ, and 3MF are queued from any site.</p>
+  <h2>Uso</h2>
+  <p class="hint">Use o popup da barra de ferramentas numa página de modelo para confirmar título/designer. Downloads de sites suportados entram na fila automaticamente. STL, OBJ e 3MF entram na fila de qualquer site.</p>
 
   <div class="field">
     <label>
       <input type="checkbox" id="extensionDebug">
-      <span>Debug logging (verbose — open DevTools)</span>
+      <span>Log de depuração (detalhado — abra o DevTools)</span>
     </label>
   </div>
   <script src="debug.js"></script>

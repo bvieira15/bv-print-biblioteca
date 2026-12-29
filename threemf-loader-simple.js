@@ -385,8 +385,8 @@ class Simple3MFLoader {
         const fast = extractAllMeshesFast(modelXmlParts, this.targetTriangles);
         if (fast.simplified) {
           this.postStatus(
-            `Simplified preview: ${fast.keptTriangles.toLocaleString('en-US')} of ` +
-            `${fast.sourceTriangles.toLocaleString('en-US')} triangles`
+            `Simplified preview: ${fast.keptTriangles.toLocaleString('pt-BR')} of ` +
+            `${fast.sourceTriangles.toLocaleString('pt-BR')} triangles`
           );
         }
         return this.buildThreeObject(fast.positions, fast.indices, {
@@ -611,8 +611,8 @@ class Simple3MFLoader {
     const simplified = parts.some((part) => part.simplified);
     if (simplified) {
       this.postStatus(
-        `Simplified preview: ${keptTriangles.toLocaleString('en-US')} of ` +
-        `${sourceTriangles.toLocaleString('en-US')} triangles`
+        `Simplified preview: ${keptTriangles.toLocaleString('pt-BR')} of ` +
+        `${sourceTriangles.toLocaleString('pt-BR')} triangles`
       );
     }
 
@@ -832,7 +832,7 @@ class Simple3MFLoader {
     const needsSimplify = totalSourceTriangles > this.targetTriangles;
     if (needsSimplify) {
       this.postStatus(
-        `Simplifying preview: ${totalSourceTriangles.toLocaleString('en-US')} triangles → solid LOD`
+        `Simplifying preview: ${totalSourceTriangles.toLocaleString('pt-BR')} triangles → solid LOD`
       );
     }
 
@@ -886,8 +886,8 @@ class Simple3MFLoader {
     const simplified = parts.some((part) => part.simplified);
     if (simplified) {
       this.postStatus(
-        `Simplified preview: ${keptTriangles.toLocaleString('en-US')} of ` +
-        `${sourceTriangles.toLocaleString('en-US')} triangles`
+        `Simplified preview: ${keptTriangles.toLocaleString('pt-BR')} of ` +
+        `${sourceTriangles.toLocaleString('pt-BR')} triangles`
       );
     }
 

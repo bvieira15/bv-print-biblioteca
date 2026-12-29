@@ -46,7 +46,9 @@ function writeSettings(app, settings) {
 }
 
 function isEnabled(settings) {
-  return settings.enabled !== false && !process.env.PRINTSILO_NO_ANALYTICS;
+  // BV Print Biblioteca: telemetria desligada de forma permanente neste fork
+  // privado. Nada é enviado ao servidor de estatísticas do PrintSilo.
+  return false;
 }
 
 /** The Umami payload for one hit; pure so it can be tested. */
@@ -72,7 +74,7 @@ function installMain(electron) {
 
   ipcMain.handle('printsilo-analytics-get', () => ({
     enabled: isEnabled(readSettings(app)),
-    forcedOff: Boolean(process.env.PRINTSILO_NO_ANALYTICS)
+    forcedOff: true
   }));
   ipcMain.handle('printsilo-analytics-set', (_event, enabled) => {
     const settings = readSettings(app);

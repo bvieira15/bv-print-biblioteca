@@ -1,15 +1,16 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="pt-BR" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Printventory - 3D Model Manager</title>
+  <title>BV Print Biblioteca — Biblioteca de modelos 3D</title>
+  <script src="pt-BR.js"></script>
   <script src="brand.js"></script>
   <meta name="theme-color" content="#1e1e2e">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Printventory">
+  <meta name="apple-mobile-web-app-title" content="BV Print Biblioteca">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="favicon.ico" type="image/x-icon">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -49,7 +50,7 @@
 
 <body>
   <div id="mobile-ui-overlay" hidden></div>
-  <header id="mobile-app-bar" hidden aria-label="Printventory">
+  <header id="mobile-app-bar" hidden aria-label="BV Print Biblioteca">
     <div class="mobile-bar-top">
       <span class="mobile-bar-logo" aria-hidden="true"></span>
       <div class="mobile-bar-text">
@@ -141,11 +142,11 @@
     <div class="sidebar-chrome">
     <div class="sidebar-brand">
       <div id="logo-wrap">
-        <img src="logo-mark.png" alt="PrintSilo" id="logo">
+        <img src="logo-mark.png" alt="BV Print Biblioteca" id="logo">
         <span id="maintenance-badge" hidden title="Maintenance reminders due">0</span>
       </div>
       <div class="sidebar-brand-text">
-        <div class="sidebar-brand-name">PrintSilo</div>
+        <div class="sidebar-brand-name">BV Print Biblioteca</div>
         <div class="model-stats">
           <div id="view-count" class="model-count">0 models in view</div>
           <div id="total-count" class="model-count">0 models total</div>
@@ -2106,7 +2107,7 @@
                 </div>
                 <div class="about-card-content">
                   <p class="about-card-description">PrintSilo is an independent fork of <a href="#" id="upstream-link" class="about-link">Printventory</a> by TechJeeper Designs, released under the MIT License. Thank you to the Printventory project and its community.</p>
-                  <p class="about-card-description">PrintSilo does not send usage data.</p>
+                  <p class="about-card-description" data-i18n-keep data-brand-keep>A BV Print Biblioteca é o fork em pt-BR do PrintSilo para a BV Print 3D: sem telemetria e sem checagem de atualização no upstream.</p>
                 </div>
               </div>
 
@@ -2176,8 +2177,8 @@
               <div class="about-tos-content">
                 <p>To start Printventory in Server Mode, launch it with the <code>--server</code> flag:</p>
                 <ul>
-                  <li><strong>Windows:</strong> <code>printventory.exe --server</code></li>
-                  <li><strong>Command Line:</strong> <code>printventory --server</code></li>
+                  <li><strong>Windows:</strong> <code>"BV Print Biblioteca.exe" --server</code></li>
+                  <li><strong>Command Line:</strong> <code>npm run start:server</code></li>
                 </ul>
                 <p>The server will start and continue running until you close the application.</p>
               </div>
@@ -2216,8 +2217,8 @@
                 <pre><code>docker-compose up -d</code></pre>
                 
                 <p><strong>Or build and run manually:</strong></p>
-                <pre><code>docker build -t printventory:latest .
-docker run -d --name printventory-server -p 5000:5000 -v printventory-data:/root/.config/printventory printventory:latest</code></pre>
+                <pre><code>docker build -t bv-print-biblioteca:latest .
+docker run -d --name bv-print-biblioteca -p 5000:5000 -v bv-print-biblioteca-data:"/root/.config/BV Print Biblioteca" bv-print-biblioteca:latest</code></pre>
                 
                 <h4>Accessing Network Shares:</h4>
                 <p>Docker containers cannot directly access Windows UNC paths. You need to mount network shares:</p>

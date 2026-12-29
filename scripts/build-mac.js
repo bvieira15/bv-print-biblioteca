@@ -53,9 +53,12 @@ cleanBetterSqliteBuild();
 ensureWritableNativeModules();
 warnIfNativeModulesNotWritable();
 
+// BV Print Biblioteca: alvo zip em vez de DMG, para não depender de
+// Homebrew/gettext (dmgbuild) na máquina de build. O .app universal
+// sai em dist/mac-universal/ e o zip em dist/.
 const result = spawnSync(
   process.platform === 'win32' ? 'npx.cmd' : 'npx',
-  ['electron-builder', '--mac', '--universal'],
+  ['electron-builder', '--mac', 'zip', '--universal'],
   { cwd: projectRoot, stdio: 'inherit', shell: false }
 );
 

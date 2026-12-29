@@ -399,7 +399,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       notes: data.notes || null,
       license: data.license || null
     }).then((result) => {
-      notify('Queued for Printventory', data.parentModel || 'Model page');
+      notify('Na fila para a BV Print Biblioteca', data.parentModel || 'Página do modelo');
       sendResponse({ ok: true, result: result });
     }).catch((err) => {
       sendResponse({ ok: false, error: err.message || String(err) });
@@ -411,7 +411,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
       const tab = tabs && tabs[0];
       if (!tab) {
-        sendResponse({ ok: false, error: 'No active tab' });
+        sendResponse({ ok: false, error: 'Nenhuma aba ativa' });
         return;
       }
       extractForTab(tab.id, tab.url).then((data) => {
@@ -470,7 +470,7 @@ chrome.downloads.onChanged.addListener((delta) => {
     const meta = await metaForCompletedDownload(item, tabUrl);
     const parentModel = (meta && meta.parentModel && meta.parentModel !== 'Unknown')
       ? meta.parentModel
-      : (baseName || 'Downloaded model');
+      : (baseName || 'Modelo baixado');
     try {
       await queueInbox({
         filePath: item.filename,
@@ -481,9 +481,9 @@ chrome.downloads.onChanged.addListener((delta) => {
         notes: meta ? meta.notes : null,
         license: meta && meta.license !== 'Unknown' ? meta.license : (meta ? meta.license : null)
       });
-      notify('Queued for Printventory', parentModel);
+      notify('Na fila para a BV Print Biblioteca', parentModel);
     } catch (err) {
-      notify('Printventory inbox failed', err.message || String(err));
+      notify('Falha na caixa de entrada da BV Print Biblioteca', err.message || String(err));
     }
   });
 });

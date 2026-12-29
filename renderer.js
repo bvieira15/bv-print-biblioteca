@@ -20136,7 +20136,7 @@ function summarizeListViewGroupColumns(groupRecord) {
   return {
     size: hasSize ? formatFileSize(totalSize) : '',
     dateAdded: latestDateMs != null
-      ? new Date(latestDateMs).toLocaleDateString('en-US', { year: 'numeric', month: '2-digit', day: '2-digit' })
+      ? new Date(latestDateMs).toLocaleDateString('pt-BR', { year: 'numeric', month: '2-digit', day: '2-digit' })
       : '',
     dateAddedTitle: latestDateMs != null ? new Date(latestDateMs).toLocaleString() : '',
     directory,
@@ -24350,7 +24350,7 @@ function createModelItem(model, viewMode = null, thumbPriority = THUMB_PRIORITY_
       const dateText = document.createElement('span');
       const date = new Date(model.dateAdded);
       // Format date as MM/DD/YYYY or use locale string
-      const formattedDate = date.toLocaleDateString('en-US', { 
+      const formattedDate = date.toLocaleDateString('pt-BR', { 
         year: 'numeric', 
         month: '2-digit', 
         day: '2-digit' 

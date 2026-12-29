@@ -24,7 +24,7 @@ function refreshFolderStatus() {
       if (!items.printventoryFolderConfigured) {
         setFolderStatus(
           'ok',
-          'Using default inbox (Downloads/PrintventoryInbox). No link required.'
+          'Usando a caixa de entrada padrão (Downloads/PrintventoryInbox). Nenhum vínculo necessário.'
         );
         return;
       }
@@ -35,7 +35,7 @@ function refreshFolderStatus() {
 }
 
 async function chooseFolder() {
-  setFolderStatus('', 'Creating Downloads/Printventory, then select that folder…');
+  setFolderStatus('', 'Criando Downloads/Printventory; depois selecione essa pasta…');
   try {
     const result = await PrintventoryFolder.chooseSilentInboxFolder();
     chrome.storage.local.set({
