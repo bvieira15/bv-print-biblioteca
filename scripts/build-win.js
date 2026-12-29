@@ -70,7 +70,7 @@ if (eb.status !== 0 && eb.status != null) {
 let promoted = 0;
 if (fs.existsSync(stagingAbs)) {
   for (const name of fs.readdirSync(stagingAbs)) {
-    if (name.startsWith('Printventory-Setup') && name.endsWith('.exe')) {
+    if (name.startsWith('BV-Print-Biblioteca-Setup') && name.endsWith('.exe')) {
       const src = path.join(stagingAbs, name);
       const dest = path.join(distDir, name);
       fs.copyFileSync(src, dest);
@@ -81,7 +81,7 @@ if (fs.existsSync(stagingAbs)) {
 }
 
 if (promoted === 0) {
-  console.warn('No Printventory-Setup*.exe found in staging; check', stagingAbs);
+  console.warn('No BV-Print-Biblioteca-Setup*.exe found in staging; check', stagingAbs);
 }
 
 tryRemoveQuiet(stagingAbs);
