@@ -9,7 +9,7 @@ lugar: escaneia suas pastas, mostra miniaturas de cada modelo, e você busca,
 filtra, etiqueta e monta sua fila de impressão sem ficar caçando arquivo em
 pasta perdida.
 
-![Tela principal da biblioteca](docs/screenshots/01-biblioteca.jpg)
+![Tela principal da biblioteca](docs/01-biblioteca.jpg)
 
 ---
 
@@ -50,7 +50,7 @@ pasta perdida.
 4. **Pronto!** Seus modelos aparecem em grade, com nome, tamanho e foto.
    Use a busca no canto esquerdo para encontrar qualquer modelo pelo nome.
 
-![Detalhes de um modelo](docs/screenshots/02-detalhes.jpg)
+![Detalhes de um modelo](docs/02-detalhes.jpg)
 
 Clicando num modelo, você abre os **detalhes**: arquivos que fazem parte dele,
 tamanho, tags, designer, status de impressão e notas.
@@ -73,7 +73,7 @@ tamanho, tags, designer, status de impressão e notas.
 - **Fila de impressão** em colunas — *Quero imprimir → Na fila → Imprimindo →
   Impresso / Falhou* — é só arrastar os modelos entre as colunas
 
-![Fila de impressão](docs/screenshots/03-fila.jpg)
+![Fila de impressão](docs/03-fila.jpg)
 
 - **Histórico de impressão** com datas, reimpressões e observações
 - **Filamentos e custos**: cadastre seus rolos, preços e calcule quanto custa
