@@ -300,7 +300,11 @@
       "feature-panels-ui.js",
       "feature-panels-ui.css",
       "installer.nsh",
-      "node_modules/node-stream-zip/**/*"
+      "node_modules/node-stream-zip/**/*",
+      "calculadora.js",
+      "estoque.js",
+      "financeiro.js",
+      "atualizacao.js"
     ],
     "directories": {
       "buildResources": ".",
