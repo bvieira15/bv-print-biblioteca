@@ -1,0 +1,41 @@
+name: Build Windows
+
+# BV Print Biblioteca: compila o instalador Windows (NSIS) num runner
+# Windows do GitHub Actions e anexa o .exe na release indicada.
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Tag da release que recebe o instalador"
+        required: true
+        default: "v3.0.17"
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: printsilo
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Instalar dependências
+        run: npm install
+
+      - name: Compilar instalador Windows
+        run: npm run build:win
+
+      - name: Anexar instalador na release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: pwsh
+        run: |
+          $exe = Get-ChildItem dist\BV-Print-Biblioteca-Setup-*.exe | Select-Object -First 1
+          if (-not $exe) { throw "Instalador não encontrado em dist\" }
+          gh release upload "${{ inputs.release_tag }}" $exe.FullName --clobber
