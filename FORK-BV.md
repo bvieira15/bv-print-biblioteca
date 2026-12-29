@@ -1,6 +1,6 @@
 # BV Print Biblioteca — notas do fork
 
-Fork privado, em pt-BR, para a BV Print 3D. Não publicar sem revisar créditos e licença.
+Fork público em pt-BR da BV Print 3D, publicado em https://github.com/bvieira15/bv-print-biblioteca com créditos e licença MIT preservados.
 
 ## Origem
 
