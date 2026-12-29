@@ -90,7 +90,7 @@
     var btn = document.createElement('button');
     btn.id = 'bv-calc-btn';
     btn.textContent = '💰 CALCULADORA DE PREÇO';
-    btn.style.cssText = 'position:fixed;left:auto;right:18px;width:auto;bottom:18px;z-index:99990;background:#e86a17;color:#fff;border:0;border-radius:999px;padding:12px 18px;font:600 14px system-ui;box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer';
+    btn.style.cssText = 'position:fixed;left:auto;right:18px;width:auto;bottom:18px;z-index:99990;background:#2a2a3c;color:#e0e0e0;border:1px solid #00d4ff;border:0;border-radius:999px;padding:12px 18px;font:600 14px system-ui;box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer';
     document.body.appendChild(btn);
 
     var overlay = document.createElement('div');
@@ -99,14 +99,14 @@
     try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
     var inputsHtml = fields.map(function (f) {
       var v = saved[f[0]] !== undefined ? saved[f[0]] : f[2];
-      return '<label style="display:block;margin:0 0 10px;font-size:13px;color:#444">' + f[1] +
-        '<input data-k="' + f[0] + '" value="' + v + '" inputmode="decimal" style="display:block;width:100%;margin-top:4px;padding:9px 10px;border:1px solid #ccc;border-radius:8px;font-size:15px;box-sizing:border-box"></label>';
+      return '<label style="display:block;margin:0 0 10px;font-size:13px;color:#cbd5e1">' + f[1] +
+        '<input data-k="' + f[0] + '" value="' + v + '" inputmode="decimal" style="display:block;width:100%;margin-top:4px;padding:9px 10px;border:1px solid #3a3a4c;background:#2a2a3c;color:#e0e0e0;border-radius:8px;font-size:15px;box-sizing:border-box"></label>';
     }).join('');
     overlay.innerHTML =
-      '<div style="background:#fff;color:#222;border-radius:16px;max-width:860px;width:100%;max-height:92vh;overflow:auto;padding:22px;font-family:system-ui">' +
+      '<div style="background:#1e1e2e;color:#e0e0e0;border:1px solid #3a3a4c;border-radius:16px;max-width:860px;width:100%;max-height:92vh;overflow:auto;padding:22px;font-family:system-ui">' +
       '<div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0;font-size:20px">💰 CALCULADORA DE CUSTO E PREÇO DE VENDA</h2>' +
-      '<button id="bv-calc-close" style="border:0;background:#eee;border-radius:8px;padding:6px 12px;cursor:pointer">Fechar</button></div>' +
-      '<p style="color:#666;font-size:13px">Preencha os custos e a margem que quer ganhar. O preço sugerido já considera as taxas atuais da Shopee e do TikTok Shop (pesquisadas em 12/2026) e o imposto informado.</p>' +
+      '<button id="bv-calc-close" style="border:0;background:#2a2a3c;color:#e0e0e0;border-radius:8px;padding:6px 12px;cursor:pointer">Fechar</button></div>' +
+      '<p style="color:#94a3b8;font-size:13px">Preencha os custos e a margem que quer ganhar. O preço sugerido já considera as taxas atuais da Shopee e do TikTok Shop (pesquisadas em 12/2026) e o imposto informado.</p>' +
       '<div style="display:grid;grid-template-columns:1fr 1.2fr;gap:22px"><div>' + inputsHtml + '</div>' +
       '<div id="bv-calc-out"></div></div></div>';
     document.body.appendChild(overlay);
@@ -116,21 +116,21 @@
       overlay.querySelectorAll('input[data-k]').forEach(function (i) { vals[i.dataset.k] = i.value; });
       try { localStorage.setItem(KEY, JSON.stringify(vals)); } catch (e) {}
       var r = calc(vals);
-      var html = '<div style="background:#fff7f0;border:1px solid #f3d3b3;border-radius:12px;padding:14px;margin-bottom:14px">' +
+      var html = '<div style="background:#23233a;border:1px solid #00d4ff;border-radius:12px;padding:14px;margin-bottom:14px">' +
         '<div>Material: <b>' + brl(r.material) + '</b> · Energia: <b>' + brl(r.energia) + '</b></div>' +
         '<div style="font-size:17px;margin-top:6px">Custo total de produção: <b>' + brl(r.custo) + '</b></div></div>';
       r.canais.forEach(function (c) {
         if (!c.r) return;
         var lucro = c.r.preco * r.margem;
         var imp = c.r.preco * r.imposto;
-        html += '<div style="border:1px solid #e5e5e5;border-radius:12px;padding:14px;margin-bottom:10px">' +
+        html += '<div style="border:1px solid #3a3a4c;background:#23233a;border-radius:12px;padding:14px;margin-bottom:10px">' +
           '<div style="display:flex;justify-content:space-between;align-items:baseline"><b>' + c.nome + '</b>' +
-          '<span style="font-size:22px;font-weight:700;color:#e86a17">' + brl(c.r.preco) + '</span></div>' +
-          '<div style="font-size:13px;color:#555;margin-top:4px">Taxa da plataforma (' + c.r.faixa + '): ' + brl(c.r.taxa) +
+          '<span style="font-size:22px;font-weight:700;color:#00d4ff">' + brl(c.r.preco) + '</span></div>' +
+          '<div style="font-size:13px;color:#94a3b8;margin-top:4px">Taxa da plataforma (' + c.r.faixa + '): ' + brl(c.r.taxa) +
           (imp > 0 ? ' · Imposto: ' + brl(imp) : '') +
           ' · <b>Lucro: ' + brl(lucro) + '</b></div></div>';
       });
-      html += '<p style="font-size:12px;color:#888">Shopee: até R$ 79,99 = 20% + R$ 4,50; acima, 14% + R$ 16/20/26 por faixa. TikTok Shop: abaixo de R$ 50 = 10% + R$ 4; a partir de R$ 50 = 6% + R$ 6; Programa de Envio soma 6% (teto R$ 50). Confira as taxas vigentes na central do vendedor.</p>';
+      html += '<p style="font-size:12px;color:#94a3b8">Shopee: até R$ 79,99 = 20% + R$ 4,50; acima, 14% + R$ 16/20/26 por faixa. TikTok Shop: abaixo de R$ 50 = 10% + R$ 4; a partir de R$ 50 = 6% + R$ 6; Programa de Envio soma 6% (teto R$ 50). Confira as taxas vigentes na central do vendedor.</p>';
       overlay.querySelector('#bv-calc-out').innerHTML = html;
     }
     overlay.querySelectorAll('input[data-k]').forEach(function (i) { i.addEventListener('input', render); });
